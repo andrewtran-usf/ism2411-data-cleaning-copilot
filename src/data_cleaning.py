@@ -4,7 +4,7 @@ def load_data(file_path: str):
     data = pd.read_csv(file_path)
     return data
 def clean_column_names(sales_data):
-# Clean column names by standardizing thme to lowercase and replacing spaces with underscores
+# Clean column names by standardizing them to lowercase and replacing spaces with underscores
     sales_data.columns = (sales_data.columns.str.strip().str.lower().str.replace(' ', '_'))
     return sales_data
 def clean_text_fields(sales_data):
@@ -19,11 +19,11 @@ def convert_data_types(sales_data):
     sales_data['qty'] = pd.to_numeric(sales_data['qty'], errors='coerce')
     return sales_data
 def handle_missing_values(sales_data):
-# Handle missing prices and quantities by dropping them from the dataset
+# Handle missing prices, quantities, and date sold by dropping them from the dataset
     sales_data = sales_data.dropna(subset=['price', 'qty', 'date_sold'])
     return sales_data
 def remove_invalid_rows(sales_data):
-# remove rows with negative prices or quantities 
+# remove rows with negative prices, quantities, or empty date_sold fields, and remove duplicates
     sales_data = sales_data[(sales_data['price'] >= 0) & (sales_data['qty'] > 0) & (sales_data['date_sold'] != '')]
     sales_data = sales_data.drop_duplicates()
     return sales_data
