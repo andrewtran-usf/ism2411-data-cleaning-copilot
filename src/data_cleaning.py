@@ -9,7 +9,8 @@ def clean_column_names(sales_data):
     return sales_data
 def clean_text_fields(sales_data):
     for column in [ 'prodname', 'category']:
-        sales_data[column] = sales_data[column].astype(str).str.strip().str.lower()  .str.replace(r'\s+', ' ', regex=True)
+        sales_data[column] = sales_data[column].astype(str).str.replace('"', '', regex=False).str.strip().str.lower().str.replace(r'\s+', ' ', regex=True)
+        sales_data['date_sold'] = sales_data['date_sold'].astype(str).str.strip()
     return sales_data
 def convert_data_types(sales_data):
 # Convert data types for price and qty columns to numeric
@@ -31,6 +32,7 @@ if __name__ == "__main__":
 
     sd_raw = load_data(raw_sales_data)
     sd_clean = clean_column_names(sd_raw)
+    sd_clean = clean_text_fields(sd_clean)
     sd_clean = convert_data_types(sd_clean)
     sd_clean = handle_missing_values(sd_clean)
     sd_clean = remove_invalid_rows(sd_clean)
