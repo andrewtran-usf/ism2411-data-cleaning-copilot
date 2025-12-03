@@ -16,14 +16,14 @@ def remove_invalid_rows(sales_data):
     sales_data = sales_data[(sales_data['price'] >= 0) & (sales_data['quantity'] >= 0)]
     return sales_data
 if __name__ == "__main__":
-    raw_path = "data/raw/sales_data_raw.csv"
-    cleaned_path = "data/processed/sales_data_clean.csv"
+    raw_sales_data = "data/raw/sales_data_raw.csv"
+    cleaned_sales_data = "data/processed/sales_data_clean.csv"
 
-    df_raw = load_data(raw_path)
-    df_clean = clean_column_names(df_raw)
-    df_clean = handle_missing_values(df_clean)
-    df_clean = remove_invalid_rows(df_clean)
-    df_clean.to_csv(cleaned_path, index=False)
+    sd_raw = load_data(raw_sales_data)
+    sd_clean = clean_column_names(sd_raw)
+    sd_clean = handle_missing_values(sd_clean)
+    sd_clean = remove_invalid_rows(sd_clean)
+    sd_clean.to_csv(cleaned_sales_data, index=False)
     print("Cleaning complete. First few rows:")
-    print(df_clean.head())
+    print(sd_clean.head())
 
