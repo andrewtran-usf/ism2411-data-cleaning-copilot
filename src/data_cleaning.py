@@ -9,7 +9,7 @@ def clean_column_names(sales_data):
     return sales_data
 def clean_text_fields(sales_data):
     for column in [ 'prodname', 'category']:
-        sales_data[column] = sales_data[column].astype(str).str.replace('"', '', regex=False).str.strip().str.lower().str.replace(r'\s+', ' ', regex=True)
+        sales_data[column] = sales_data[column].astype(str).str.replace('"', '', regex=False).str.strip().str.lower().str.replace(r'\s+', ' ', regex=True).str.replace(' ', '_')
         sales_data['date_sold'] = sales_data['date_sold'].astype(str).str.strip()
     return sales_data
 def convert_data_types(sales_data):
@@ -19,11 +19,11 @@ def convert_data_types(sales_data):
     return sales_data
 def handle_missing_values(sales_data):
 # Handle missing prices and quantities by dropping them from the dataset
-    sales_data = sales_data.dropna(subset=['price', 'qty'])
+    sales_data = sales_data.dropna(subset=['price', 'qty', 'date_sold'])
     return sales_data
 def remove_invalid_rows(sales_data):
 # remove rows with negative prices or quantities 
-    sales_data = sales_data[(sales_data['price'] >= 0) & (sales_data['qty'] >= 0)]
+    sales_data = sales_data[(sales_data['price'] >= 0) & (sales_data['qty'] > 0) & (sales_data['date_sold'] != '')]
     return sales_data
 # Calls the functions in sequence to clean the sales data
 if __name__ == "__main__":
