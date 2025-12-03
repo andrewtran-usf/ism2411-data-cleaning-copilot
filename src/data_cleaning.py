@@ -8,18 +8,19 @@ def clean_column_names(sales_data):
     sales_data.columns = (sales_data.columns.str.strip().str.lower().str.replace(' ', '_'))
     return sales_data
 def convert_data_types(sales_data):
-    # Convert data types for price and qty columns to numeric
+# Convert data types for price and qty columns to numeric
     sales_data['price'] = pd.to_numeric(sales_data['price'], errors='coerce')
     sales_data['qty'] = pd.to_numeric(sales_data['qty'], errors='coerce')
     return sales_data
 def handle_missing_values(sales_data):
-    # Handle missing prices and quantities by dropping them from the dataset
+# Handle missing prices and quantities by dropping them from the dataset
     sales_data = sales_data.dropna(subset=['price', 'qty'])
     return sales_data
 def remove_invalid_rows(sales_data):
-    # remove rows with negative prices or quantities 
+# remove rows with negative prices or quantities 
     sales_data = sales_data[(sales_data['price'] >= 0) & (sales_data['qty'] >= 0)]
     return sales_data
+# Calls the functions in sequence to clean the sales data
 if __name__ == "__main__":
     raw_sales_data = "data/raw/sales_data_raw.csv"
     cleaned_sales_data = "data/processed/sales_data_clean.csv"
