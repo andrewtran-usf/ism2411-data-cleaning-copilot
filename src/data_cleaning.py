@@ -9,11 +9,11 @@ def clean_column_names(sales_data):
     return sales_data
 def handle_missing_values(sales_data):
     # Handle missing prices and quantities by dropping them from the dataset
-    sales_data = sales_data.dropna(subset=['Price', 'qty'])
+    sales_data = sales_data.dropna(subset=['price', 'qty'])
     return sales_data
 def remove_invalid_rows(sales_data):
     # remove rows with negative prices or quantities 
-    sales_data = sales_data[(sales_data['Price'] >= 0) & (sales_data['qty'] >= 0)]
+    sales_data = sales_data[(sales_data['price'] >= 0) & (sales_data['qty'] >= 0)]
     return sales_data
 if __name__ == "__main__":
     raw_sales_data = "data/raw/sales_data_raw.csv"
