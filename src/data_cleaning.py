@@ -24,6 +24,7 @@ def handle_missing_values(sales_data):
 def remove_invalid_rows(sales_data):
 # remove rows with negative prices or quantities 
     sales_data = sales_data[(sales_data['price'] >= 0) & (sales_data['qty'] > 0) & (sales_data['date_sold'] != '')]
+    sales_data = sales_data.drop_duplicates()
     return sales_data
 # Calls the functions in sequence to clean the sales data
 if __name__ == "__main__":
