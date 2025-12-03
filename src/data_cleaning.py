@@ -7,6 +7,10 @@ def clean_column_names(sales_data):
 # Clean column names by standardizing thme to lowercase and replacing spaces with underscores
     sales_data.columns = (sales_data.columns.str.strip().str.lower().str.replace(' ', '_'))
     return sales_data
+def clean_text_fields(sales_data):
+    for column in [ 'prodname', 'category']:
+        sales_data[column] = sales_data[column].astype(str).str.strip().str.lower()  .str.replace(r'\s+', ' ', regex=True)
+    return sales_data
 def convert_data_types(sales_data):
 # Convert data types for price and qty columns to numeric
     sales_data['price'] = pd.to_numeric(sales_data['price'], errors='coerce')
