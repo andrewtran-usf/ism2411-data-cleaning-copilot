@@ -8,6 +8,7 @@ def clean_column_names(sales_data):
     sales_data.columns = (sales_data.columns.str.strip().str.lower().str.replace(' ', '_'))
     return sales_data
 def clean_text_fields(sales_data):
+# Clean text fields by removing quotes, trimming whitespace, converting to lowercase, and replacing spaces with underscores
     for column in [ 'prodname', 'category']:
         sales_data[column] = sales_data[column].astype(str).str.replace('"', '', regex=False).str.strip().str.lower().str.replace(r'\s+', ' ', regex=True).str.replace(' ', '_')
         sales_data['date_sold'] = sales_data['date_sold'].astype(str).str.strip()
