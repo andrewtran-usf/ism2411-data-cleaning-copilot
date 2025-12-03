@@ -5,7 +5,12 @@ def load_data(file_path: str):
     return data
 def clean_column_names(sales_data):
 # Clean column names by standardizing thme to lowercase and replacing spaces with underscores
-    sales_data.columns = sales_data.columns.str.lower().str.replace(' ', '_')
+    sales_data.columns = (sales_data.columns.str.strip().str.lower().str.replace(' ', '_'))
+    return sales_data
+def convert_data_types(sales_data):
+    # Convert data types for price and qty columns to numeric
+    sales_data['price'] = pd.to_numeric(sales_data['price'], errors='coerce')
+    sales_data['qty'] = pd.to_numeric(sales_data['qty'], errors='coerce')
     return sales_data
 def handle_missing_values(sales_data):
     # Handle missing prices and quantities by dropping them from the dataset
@@ -21,9 +26,9 @@ if __name__ == "__main__":
 
     sd_raw = load_data(raw_sales_data)
     sd_clean = clean_column_names(sd_raw)
+    sd_clean = convert_data_types(sd_clean)
     sd_clean = handle_missing_values(sd_clean)
     sd_clean = remove_invalid_rows(sd_clean)
     sd_clean.to_csv(cleaned_sales_data, index=False)
     print("Cleaning complete. First few rows:")
     print(sd_clean.head())
-
