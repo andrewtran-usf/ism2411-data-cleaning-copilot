@@ -1,0 +1,1 @@
+The data cleaning script is intended to convert any raw sales data sheet and convert it into a presentable and clean format. Its key functions are dropping missing values, standardizing column names, strip leading and trailing whitespace from product name and categories, dropping missing prices and quantities, and removing rows with invalid values (negatives, etc...)

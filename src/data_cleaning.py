@@ -1,3 +1,4 @@
+# This script cleans the sales data by performing various data cleaning operations such as loading data, cleaning column names, text fields, converting data types, handling missing values, and removing invalid rows.
 import pandas as pd
 def load_data(file_path: str):
 # Load Data from the CSV File sales_data_raw.csv
